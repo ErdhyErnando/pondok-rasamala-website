@@ -1,0 +1,93 @@
+---
+import Base from "./Base.astro";
+import { localizePath, type Locale } from "../lib/i18n";
+
+// Shared 404 body. Two prerendered copies: /404.html (ID, Astro's error page)
+// and /en/404/ (EN), which src/outer-middleware.ts serves for misses under /en/.
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const L = (p: string) => localizePath(p, locale);
+const t =
+	locale === "en"
+		? {
+				title: "Page not found",
+				body: "The page you're looking for doesn't exist or has been moved.",
+				home: "Go home",
+				contact: "Contact us",
+			}
+		: {
+				title: "Halaman tidak ditemukan",
+				body: "Halaman yang Anda cari tidak ada atau sudah dipindahkan.",
+				home: "Ke beranda",
+				contact: "Hubungi kami",
+			};
+---
+
+<Base title={t.title} locale={locale} robots="noindex">
+	<div class="not-found">
+		<div class="not-found-code">404</div>
+		<h1>{t.title}</h1>
+		<p>{t.body}</p>
+		<div class="not-found-actions">
+			<a href={L("/")} class="btn btn-primary btn-lg">{t.home}</a>
+			<a href={L("/contact-us/")} class="btn btn-secondary btn-lg">{t.contact}</a>
+		</div>
+	</div>
+</Base>
+
+<style>
+	.not-found {
+		text-align: center;
+		padding: var(--spacing-5xl) var(--spacing-lg);
+		max-width: var(--max-width);
+		margin: 0 auto;
+	}
+
+	.not-found-code {
+		font-size: 10rem;
+		font-weight: var(--font-weight-display);
+		line-height: 1;
+		letter-spacing: -0.05em;
+		background: var(--gradient-brand);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+		opacity: 0.3;
+		margin-bottom: var(--spacing-lg);
+	}
+
+	.not-found h1 {
+		font-size: var(--font-size-3xl);
+		margin-bottom: var(--spacing-md);
+	}
+
+	.not-found p {
+		font-size: var(--font-size-lg);
+		color: var(--color-muted);
+		margin-bottom: var(--spacing-2xl);
+	}
+
+	.not-found-actions {
+		display: flex;
+		gap: var(--spacing-md);
+		justify-content: center;
+		flex-wrap: wrap;
+	}
+
+	@media (max-width: 480px) {
+		.not-found-code {
+			font-size: 6rem;
+		}
+
+		.not-found-actions {
+			flex-direction: column;
+		}
+
+		.not-found-actions .btn {
+			width: 100%;
+		}
+	}
+</style>

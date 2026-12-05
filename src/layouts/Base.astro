@@ -32,11 +32,13 @@ interface Props {
 	 *  (stay, package, post) instead of the section default. */
 	og?: Partial<OgCard>;
 	locale?: Locale;
+	/** e.g. "noindex" for the 404 pages. */
+	robots?: string;
 	canonical?: string;
 	jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const { title, description, image, og, locale = "id", canonical, jsonLd } = Astro.props;
+const { title, description, image, og, locale = "id", robots, canonical, jsonLd } = Astro.props;
 const t = getStrings(locale);
 const settings = await getSiteSettings();
 // Guard against DBs seeded before the rebrand (stock "Acme" title).
@@ -85,7 +87,7 @@ const pageCtx = createPublicPageContext({
 	image: ogImage,
 	// EmDashHead owns description/canonical/og:*/twitter:*. Pass the full
 	// "| Pondok Rasamala" title so social titles keep the suffix.
-	seo: { ogImage, ogTitle: fullTitle },
+	seo: { ogImage, ogTitle: fullTitle, robots },
 	siteName: siteTitle,
 });
 
