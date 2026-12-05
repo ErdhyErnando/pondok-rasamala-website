@@ -25,7 +25,8 @@
 		"bookCta": "Reservasi",
 		"blog": "Blog",
 		"contact": "Kontak",
-		"mainMenu": "Menu utama"
+		"mainMenu": "Menu utama",
+		"availability": "Ketersediaan"
 	},
 	"navDesc": {
 		"villa": "Rumah bambu dan kayu untuk keluarga dan rombongan, dari kamar sampai satu villa.",
@@ -58,6 +59,7 @@
 		"follow": "Ikuti Kami",
 		"rights": "Hak cipta dilindungi.",
 		"language": "Bahasa",
-		"backToTop": "Kembali ke atas"
+		"backToTop": "Kembali ke atas",
+		"privacy": "Kebijakan Privasi"
 	}
 }

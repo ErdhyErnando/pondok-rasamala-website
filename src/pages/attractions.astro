@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import PhotoPlaceholder from "../components/ui/PhotoPlaceholder.astro";
-import { attractions } from "../data/attractions";
+import Photo from "../components/ui/Photo.astro";
+import { attractions, attractionsHero } from "../data/attractions";
 
 export const prerender = true;
 
@@ -24,9 +24,14 @@ const copy = {
 	<div class="container page">
 		<h1 class="page-title reveal-load">{copy.title}</h1>
 		<div class="page-visual reveal-load" style="--reveal-delay: 0.06s">
-			<PhotoPlaceholder
-				label="Atraksi sekitar resort: foto menyusul"
+			<Photo
+				photo={attractionsHero}
+				locale={locale}
+				sizes="(min-width: 1200px) 1152px, calc(100vw - 48px)"
 				ratio="16 / 8"
+				loading="eager"
+				fetchpriority="high"
+				label="Atraksi sekitar resort: foto menyusul"
 			/>
 		</div>
 		<p class="statement reveal-load" style="--reveal-delay: 0.12s">{copy.statement}</p>
@@ -37,10 +42,16 @@ const copy = {
 						{String(i + 1).padStart(2, "0")}
 					</span>
 					<div class="row-visual">
-						<PhotoPlaceholder
-							label={`${a.name.id}: foto menyusul`}
+						<Photo
+							photo={a.photo}
+							locale={locale}
+							sizes="(min-width: 901px) 560px, calc(100vw - 48px)"
+							widths={[480, 960, 1200]}
 							ratio="16 / 10"
+							fit="blur"
+							label={`${a.name.id}: foto menyusul`}
 						/>
+						{a.credit && <p class="photo-credit">Foto dari {a.credit}</p>}
 					</div>
 					<div class="row-body">
 						<h2>{a.name.id}</h2>
@@ -99,8 +110,18 @@ const copy = {
 		letter-spacing: 0.08em;
 		padding-top: 0.2rem;
 	}
-	.row-visual :global(.photo-placeholder) {
+	.row-visual :global(.photo-placeholder),
+	.row-visual > :global(img.photo-img),
+	.row-visual :global(.photo-blur),
+	.page-visual :global(img.photo-img) {
 		border-radius: var(--radius-lg);
+	}
+	.photo-credit {
+		margin-top: 0.35rem;
+		font-size: 0.6875rem;
+		line-height: 1.2;
+		color: var(--color-muted);
+		opacity: 0.6;
 	}
 	.row-body h2 {
 		font-family: var(--font-heading);

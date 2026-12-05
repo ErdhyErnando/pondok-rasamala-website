@@ -3015,6 +3015,23 @@
     },
     {
       "section": "home-activity",
+      "slug": "explore",
+      "dataFile": "src/data/home.ts",
+      "photos": [
+        {
+          "source": "2021/01/wisataSekitar_IMG-20181027-WA0021.jpg",
+          "wpId": "1214",
+          "role": "hero",
+          "name": "waterfall-group",
+          "width": 780,
+          "height": 1040,
+          "focal": "center",
+          "note": "Owner-picked (id 1214) for the home Explore card: group sitting in a waterfall pool, portrait 780x1040 (below 1600). Shown with fit=\"blur\" so it is not cropped."
+        }
+      ]
+    },
+    {
+      "section": "home-activity",
       "slug": "gather",
       "dataFile": "src/data/home.ts",
       "photos": [
@@ -3101,17 +3118,17 @@
     {
       "section": "about",
       "slug": "about-us",
-      "dataFile": "src/pages/about-us.astro",
+      "dataFile": "src/data/about.ts",
       "photos": [
         {
-          "source": "2021/01/IMG_9822.jpg",
-          "wpId": "1190",
+          "source": "2016/07/20160703_124832.jpg",
+          "wpId": "426",
           "role": "hero",
-          "name": "villa-dan-palem",
-          "width": 5472,
-          "height": 3648,
+          "name": "jalan-setapak-cottage",
+          "width": 1280,
+          "height": 720,
           "focal": "center",
-          "note": "Unused pool IMG_9822, 5472x3648."
+          "note": "Owner-picked (id 426) for the About page visual: cottages along a mulch path among palms and ferns, 1280x720. Replaces 1190."
         }
       ]
     },
@@ -3168,18 +3185,99 @@
     },
     {
       "section": "activity",
+      "slug": "attractions-index-hero",
+      "dataFile": "src/pages/attractions.astro",
+      "photos": [
+        {
+          "source": "2016/04/IMG_0180_final.jpg",
+          "wpId": "38",
+          "role": "hero",
+          "name": "sawah-terasering",
+          "width": 1280,
+          "height": 853,
+          "focal": "center",
+          "note": "Owner-picked (id 38) for the attractions page hero: rice terraces under a forested hill, 1280x853. Replaces the 325 valley cascade."
+        }
+      ]
+    },
+    {
+      "section": "activity",
+      "slug": "kawah-ratu",
+      "dataFile": "src/data/attractions.ts",
+      "photos": [
+        {
+          "source": "/home/erdhy/dev/rasamala/kawah-ratu-preffered.jpeg",
+          "role": "hero",
+          "name": "kawah-ratu",
+          "width": 2730,
+          "height": 1536,
+          "focal": "center",
+          "note": "Owner's own photo (the 'preferred' pick), landscape 2730x1536: pale sulphur stream among boulders with steam. Sits in the rasamala root folder."
+        }
+      ]
+    },
+    {
+      "section": "activity",
+      "slug": "curug-seribu",
+      "dataFile": "src/data/attractions.ts",
+      "photos": [
+        {
+          "source": "/home/erdhy/dev/rasamala/external-photos/curug-seribu.jpg",
+          "role": "hero",
+          "name": "curug-seribu",
+          "width": 720,
+          "height": 470,
+          "focal": "center",
+          "note": "TEMPORARY, not ours: salsawisata.com (Curug-Seribu-Pamijahan, the .avif URL is really a JPEG). Credited on the page. Replace with our own photo."
+        }
+      ]
+    },
+    {
+      "section": "activity",
+      "slug": "curug-goa-lumut",
+      "dataFile": "src/data/attractions.ts",
+      "photos": [
+        {
+          "source": "/home/erdhy/dev/rasamala/external-photos/goa-lumut.webp",
+          "role": "hero",
+          "name": "goa-lumut",
+          "width": 1200,
+          "height": 852,
+          "focal": "center",
+          "note": "TEMPORARY, not ours: media.sukabumiupdate.com. Credited on the page. Replace with our own photo."
+        }
+      ]
+    },
+    {
+      "section": "activity",
+      "slug": "air-panas-ciparay",
+      "dataFile": "src/data/attractions.ts",
+      "photos": [
+        {
+          "source": "/home/erdhy/dev/rasamala/external-photos/air-panas-ciparay.jpg",
+          "role": "hero",
+          "name": "air-panas-ciparay",
+          "width": 600,
+          "height": 400,
+          "focal": "center",
+          "note": "TEMPORARY, not ours: tempatwisata.pro (file 'Air Panas Ciparay.jpg', shows a river with timber houses, not the pools). 600x400. Credited on the page. Replace with our own photo."
+        }
+      ]
+    },
+    {
+      "section": "activity",
       "slug": "curug-cigamea",
       "dataFile": "src/data/attractions.ts",
       "photos": [
         {
-          "source": "2016/05/cigamea.jpg",
-          "wpId": "325",
+          "source": "2016/05/curug-cigamea.jpg",
+          "wpId": "191",
           "role": "hero",
           "name": "curug-cigamea",
-          "width": 1500,
-          "height": 1000,
+          "width": 683,
+          "height": 1024,
           "focal": "center",
-          "note": "Unused pool 'cigamea', 1500x1000; name match only, owner should confirm it is the twin falls."
+          "note": "File is literally named curug-cigamea; portrait 683x1024 (below 1200), shown with fit=\"blur\". Owner should confirm it is the twin falls. Alternatives: 345 (pesona-cigamea, 640x960 long exposure), 325 (cigamea.jpg, distant cascade, now the index hero)."
         }
       ]
     },
@@ -3286,39 +3384,9 @@
       "reason": "No breakfast-at-tent photo exists. Only grill/food shots (from the old Packages page) are close, and none is at a tent."
     },
     {
-      "section": "activity",
-      "slug": "kawah-ratu",
-      "reason": "Off-site attraction; no Kawah Ratu photo in the old site."
-    },
-    {
-      "section": "activity",
-      "slug": "curug-seribu",
-      "reason": "Off-site attraction; no Curug Seribu photo in the old site."
-    },
-    {
-      "section": "activity",
-      "slug": "air-panas-ciparay",
-      "reason": "Off-site attraction; no hot-spring photo in the old site."
-    },
-    {
-      "section": "activity",
-      "slug": "curug-goa-lumut",
-      "reason": "Off-site attraction; no Goa Lumut photo in the old site."
-    },
-    {
-      "section": "activity",
-      "slug": "attractions-index-hero",
-      "reason": "src/pages/attractions.astro hero (16/8): off-site landscape needed; only name-matched curug photos exist and they are low-res/portrait. Left for the owner (could reuse 325)."
-    },
-    {
       "section": "post",
       "slug": "blog-index-hero",
       "reason": "src/pages/blog/index.astro hero (16/8): not tied to a post; owner can reuse a post hero."
-    },
-    {
-      "section": "home-activity",
-      "slug": "explore",
-      "reason": "Owner chose to leave the waterfall card empty for now; it keeps its placeholder."
     }
   ]
 }

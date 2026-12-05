@@ -139,7 +139,10 @@ export const activities = {
 			href: "/attractions/",
 			linkLabel: T("Lihat atraksi", "See attractions"),
 			imageLabel: T("Foto menyusul · Curug Seribu", "Photo coming · Curug Seribu"),
-			photo: undefined, // left empty for now: the card keeps its placeholder
+			photo: photo("home-activity/explore/01-waterfall-group", {
+				id: "Sekelompok orang, sebagian berkaus merah, duduk dan berdiri di bebatuan kolam di bawah air terjun berundak.",
+				en: "A group, most in red shirts, sits and stands on the rocks of a pool below a stepped waterfall.",
+			}),
 			title: T("Trekking curug", "Waterfall treks"),
 			body: T(
 				"Kawah Ratu, Curug Seribu, dan Curug Ngumpet, semua dalam jangkauan singkat.",
@@ -240,10 +243,6 @@ export const ctaSection = {
 	body: T(
 		"Ceritakan tanggal dan jumlah rombongan, kami bantu pilihkan villa atau tenda yang pas.",
 		"Tell us your dates and group size, we'll help you pick the right villa or tent.",
-	),
-	note: T(
-		"Harga & ketersediaan konfirmasi via WhatsApp",
-		"Prices & availability confirmed via WhatsApp",
 	),
 } as const;
 

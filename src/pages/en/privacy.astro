@@ -1,0 +1,88 @@
+---
+import Base from "../../layouts/Base.astro";
+import { privacy } from "../../data/privacy";
+import { SITE } from "../../lib/constants";
+
+export const prerender = true;
+
+const locale = "en" as const;
+const copy = privacy[locale];
+---
+
+<Base title={copy.title} description={copy.meta} locale={locale}>
+	<div class="container page">
+		<h1 class="page-title reveal-load">{copy.title}</h1>
+		<p class="updated reveal-load" style="--reveal-delay: 0.04s">{copy.updatedLabel}: {copy.updated}</p>
+		<p class="statement reveal-load" style="--reveal-delay: 0.08s">{copy.intro}</p>
+		<div class="sections">
+			{copy.sections.map((s) => (
+				<section class="policy-section reveal">
+					<h2>{s.heading}</h2>
+					{s.paragraphs.map((p) => <p>{p}</p>)}
+				</section>
+			))}
+		</div>
+		<p class="questions">
+			{copy.questions} <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+		</p>
+	</div>
+</Base>
+
+<style>
+	.page {
+		padding-top: var(--section-pad);
+		padding-bottom: var(--section-pad);
+	}
+	.page-title {
+		font-family: var(--font-body);
+		font-weight: 700;
+		font-size: clamp(2rem, 4vw, 3rem);
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		text-transform: uppercase;
+		text-wrap: balance;
+	}
+	.updated {
+		margin-top: var(--spacing-sm);
+		font-size: var(--font-size-sm);
+		color: var(--color-muted);
+	}
+	.statement {
+		margin-top: var(--spacing-xl);
+		max-width: 62ch;
+		font-size: var(--font-size-lg);
+		line-height: var(--leading-relaxed);
+		color: var(--color-muted);
+	}
+	.sections {
+		margin-top: var(--spacing-2xl);
+		max-width: var(--max-width);
+		border-top: 1px solid var(--color-border);
+	}
+	.policy-section {
+		padding: var(--spacing-xl) 0;
+		border-bottom: 1px dashed var(--color-border);
+	}
+	.policy-section h2 {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-xl);
+		letter-spacing: var(--tracking-snug);
+	}
+	.policy-section p {
+		margin-top: var(--spacing-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--color-muted);
+	}
+	.questions {
+		margin-top: var(--spacing-xl);
+		font-size: var(--font-size-sm);
+		color: var(--color-muted);
+	}
+	.questions a {
+		color: var(--color-text);
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		text-decoration-color: var(--color-brand);
+	}
+</style>
