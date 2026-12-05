@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import PhotoPlaceholder from "../components/ui/PhotoPlaceholder.astro";
+import Photo from "../components/ui/Photo.astro";
+import { aboutHero } from "../data/about";
 import WhatsAppButton from "../components/ui/WhatsAppButton.astro";
 import { localizePath } from "../lib/i18n";
 
@@ -32,7 +33,15 @@ const waMessage = "Halo Pondok Rasamala, saya mau bertanya tentang resort. Terim
 	<div class="container about">
 		<h1 class="page-title reveal-load">{copy.title}</h1>
 		<div class="about-visual reveal-load" style="--reveal-delay: 0.06s">
-			<PhotoPlaceholder label="Suasana resort: foto menyusul" ratio="16 / 8" />
+			<Photo
+				photo={aboutHero}
+				locale={locale}
+				sizes="(min-width: 1200px) 1152px, calc(100vw - 48px)"
+				ratio="16 / 8"
+				loading="eager"
+				fetchpriority="high"
+				label="Suasana resort: foto menyusul"
+			/>
 		</div>
 		<p class="statement reveal-load" style="--reveal-delay: 0.12s">{copy.statement}</p>
 		<div class="prose">
@@ -74,6 +83,9 @@ const waMessage = "Halo Pondok Rasamala, saya mau bertanya tentang resort. Terim
 	}
 	.about-visual {
 		margin-top: var(--spacing-2xl);
+	}
+	.about-visual :global(img.photo-img) {
+		border-radius: var(--radius-lg);
 	}
 	.statement {
 		margin-top: var(--spacing-2xl);

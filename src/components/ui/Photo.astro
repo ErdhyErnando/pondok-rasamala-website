@@ -10,6 +10,10 @@ import type { Photo } from "../../lib/photos";
 // `sizes` has no default on purpose: a wrong guess makes phones download
 // desktop-sized files, so each call site states its layout.
 // With no `photo` (section not filled yet) it falls back to the placeholder.
+// `fit="blur"` is for slots with a `ratio`: a vertical photo is shown whole
+// (object-fit: contain) and the empty left/right bands are filled with a
+// blurred, enlarged copy of the same photo. Landscape photos ignore it and
+// crop with cover as usual.
 interface Props {
 	photo?: Photo;
 	locale: Locale;
@@ -22,6 +26,9 @@ interface Props {
 	/** CSS aspect-ratio (e.g. "4 / 3"). Crops with object-fit: cover. Omit to
 	 *  show the photo at its natural ratio. */
 	ratio?: string;
+	/** "cover" (default) crops to `ratio`. "blur" keeps a vertical photo whole
+	 *  and fills the sides with a blurred copy of itself (needs `ratio`). */
+	fit?: "cover" | "blur";
 	/** Placeholder text, used only when `photo` is undefined. */
 	label?: string;
 }
@@ -35,6 +42,7 @@ const {
 	fetchpriority,
 	class: className = "",
 	ratio,
+	fit = "cover",
 	label = "",
 } = Astro.props;
 
@@ -47,9 +55,34 @@ const fallbackWidth = photo
 const style = [ratio ? `aspect-ratio: ${ratio}` : "", photo?.position ? `object-position: ${photo.position}` : ""]
 	.filter(Boolean)
 	.join("; ");
+const blurFill = Boolean(photo && ratio && fit === "blur" && photo.src.height > photo.src.width);
 ---
 
-{photo ? (
+{photo && blurFill ? (
+	<div class:list={["photo-blur", className]} style={`aspect-ratio: ${ratio}`}>
+		{/* Decorative backdrop: a ~96 px copy, scaled up and blurred by CSS. */}
+		<Image
+			src={photo.src}
+			alt=""
+			aria-hidden="true"
+			width={96}
+			format="webp"
+			loading={loading}
+			class="photo-blur-bg"
+		/>
+		<Image
+			src={photo.src}
+			alt={photo.alt[locale]}
+			width={fallbackWidth}
+			widths={widths}
+			sizes={sizes}
+			format="webp"
+			loading={loading}
+			fetchpriority={fetchpriority}
+			class="photo-img photo-blur-fg"
+		/>
+	</div>
+) : photo ? (
 	<Image
 		src={photo.src}
 		alt={photo.alt[locale]}
@@ -74,5 +107,34 @@ const style = [ratio ? `aspect-ratio: ${ratio}` : "", photo?.position ? `object-
 		height: auto;
 		object-fit: cover;
 		background: var(--color-surface);
+	}
+
+	/* fit="blur": whole vertical photo centred over a blurred copy of itself. */
+	.photo-blur {
+		position: relative;
+		overflow: hidden;
+		isolation: isolate;
+		width: 100%;
+		background: var(--color-surface);
+	}
+	.photo-blur > img.photo-blur-bg {
+		position: absolute;
+		inset: -12%;
+		width: 124%;
+		height: 124%;
+		max-width: none; /* a global img { max-width: 100% } would leave the right edge uncovered */
+		max-height: none;
+		object-fit: cover;
+		filter: blur(32px) saturate(1.15) brightness(0.92);
+		z-index: 0;
+	}
+	.photo-blur > img.photo-blur-fg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		background: transparent; /* else the img box hides the blur beside the photo */
+		z-index: 1;
 	}
 </style>

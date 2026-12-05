@@ -6,9 +6,8 @@ with `photo(...)` calls (`src/lib/photos.ts`). Nothing else is needed: the build
 responsive sizes.
 
 Currently covered: sections `villa`, `aula`, `glamping`, `campsite`, `package` and `gallery`
-(data files `villas.ts`, `glamping.ts`, `campsite.ts`, `packages.ts`, `gallery-items.ts`). Section `home-activity` holds the photos of the home page's activity cards (`home.ts`). Manifest
-sections not listed in the `photos:import` script in `package.json` (`home`, `about`, `post`,
-`activity`) are planned but not wired yet: add them to `--sections=` when you start one.
+(data files `villas.ts`, `glamping.ts`, `campsite.ts`, `packages.ts`, `gallery-items.ts`). Section `home-activity` holds the photos of the home page's activity cards (`home.ts`). Section `activity` holds the attractions page photos (`attractions.ts`; vertical ones render with `fit="blur"` on `Photo.astro`; a borrowed photo carries a `credit` that the page shows under it, and its file lives in `/home/erdhy/dev/rasamala/external-photos/`). Section `about` holds the About page visual (`about.ts`). Manifest
+sections not listed in the `photos:import` script in `package.json` (`home`, `post`) are planned but not wired yet: add them to `--sections=` when you start one.
 
 ## Replace or add a photo
 
