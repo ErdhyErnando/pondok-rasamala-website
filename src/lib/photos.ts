@@ -9,6 +9,9 @@ export interface Photo {
 	alt: { id: string; en: string };
 	/** CSS object-position (manifest `focal`), e.g. "center" or "50% 30%". */
 	position?: string;
+	/** Path under src/assets/photos without extension, e.g. "villa/pinus/01-teras-depan".
+	 *  Lets build-time tools (the OG card renderer) find the source file. */
+	key: string;
 }
 
 const files = import.meta.glob<ImageMetadata>("/src/assets/photos/**/*.webp", {
@@ -37,7 +40,7 @@ export function photo(key: string, alt: { id: string; en: string }, position?: s
 			);
 		}
 	}
-	return position ? { src, alt, position } : { src, alt };
+	return position ? { src, alt, position, key } : { src, alt, key };
 }
 
 /** Zod shape for data files. Validates only; callers keep the original
@@ -52,4 +55,5 @@ export const photoSchema = z.object({
 		en: z.string().min(MIN_ALT_LENGTH),
 	}),
 	position: z.string().optional(),
+	key: z.string(),
 });

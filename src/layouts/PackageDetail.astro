@@ -45,7 +45,12 @@ const stripSizes = "(min-width: 1200px) 224px, (min-width: 901px) calc((100vw - 
 const relatedSizes = "(min-width: 1200px) 154px, (min-width: 901px) calc(((100vw - 112px) / 3 - 24px) * 5 / 11), (min-width: 481px) calc((min(560px, 100vw - 48px) - 24px) * 5 / 11), min(560px, calc(100vw - 48px))";
 ---
 
-<Base title={pkg.name[locale]} description={pkg.tagline[locale]} locale={locale}>
+<Base
+	title={pkg.name[locale]}
+	description={pkg.tagline[locale]}
+	locale={locale}
+	og={{ eyebrow: getStrings(locale).nav.packages, title: pkg.name[locale], photo: pkg.hero }}
+>
 	<div class="container">
 		<nav class="breadcrumb" aria-label="Breadcrumb">
 			<a href={L("/")}>{t.home}</a>
