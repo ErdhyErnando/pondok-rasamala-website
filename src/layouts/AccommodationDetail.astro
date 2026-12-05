@@ -94,11 +94,19 @@ const L10n = {
 	from: en ? "From" : "Mulai",
 	pickTier: en ? "Choose a rate" : "Pilihan harga",
 };
+// Share-card pill: the category (Villa / Glamping), or Aula / Campsite.
+const nav = getStrings(locale).nav;
+const ogEyebrow = stay.category ?? (isAula ? nav.aula : nav.campsite);
 const estimateLabel = (n: number) =>
 	`${first.priceText} × ${n} ${n === 1 ? strings.night : strings.nights}`;
 ---
 
-<Base title={stay.name} description={stay.metaDescription} locale={locale}>
+<Base
+	title={stay.name}
+	description={stay.metaDescription}
+	locale={locale}
+	og={{ eyebrow: ogEyebrow, title: stay.name, photo: stay.gallery[0]?.photo }}
+>
 	<div class="container detail">
 		<header class="d-top">
 			<h1>{stay.name}</h1>

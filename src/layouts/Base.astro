@@ -7,6 +7,14 @@ import Navbar from "../components/layout/Navbar.astro";
 import Footer from "../components/layout/Footer.astro";
 import { SITE } from "../lib/constants";
 import { getStrings, localizePath, type Locale } from "../lib/i18n";
+import {
+	defaultOgCard,
+	ogImagePath,
+	OG_HEIGHT,
+	OG_MARKER,
+	OG_WIDTH,
+	type OgCard,
+} from "../lib/og";
 import "../styles/tokens.css";
 import "../styles/theme.css";
 
@@ -17,13 +25,18 @@ import "../styles/theme.css";
 interface Props {
 	title?: string;
 	description?: string;
+	/** Explicit share image URL. Without it, prerendered pages get a
+	 *  generated card (see `og` and src/lib/og.ts). */
 	image?: string;
+	/** Overrides for the generated share card: the page's own subject
+	 *  (stay, package, post) instead of the section default. */
+	og?: Partial<OgCard>;
 	locale?: Locale;
 	canonical?: string;
 	jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const { title, description, image, locale = "id", canonical, jsonLd } = Astro.props;
+const { title, description, image, og, locale = "id", canonical, jsonLd } = Astro.props;
 const t = getStrings(locale);
 const settings = await getSiteSettings();
 // Guard against DBs seeded before the rebrand (stock "Acme" title).
@@ -39,11 +52,27 @@ const canonicalUrl = canonical ?? Astro.url.href;
 const idUrl = `${origin}${localizePath(path, "id")}`;
 const enUrl = `${origin}${localizePath(path, "en")}`;
 const ogLocale = locale === "en" ? "en_US" : "id_ID";
-const ogImage = image
-	? image.startsWith("http")
-		? image
-		: `${origin}${image}`
-	: undefined;
+// Share card: generated after the build from the marker below, so only
+// prerendered pages get their own; a server-rendered page reuses the home card.
+const ogCard: OgCard | undefined =
+	image || !Astro.isPrerendered
+		? undefined
+		: {
+				...defaultOgCard(path, locale, title ?? siteTitle),
+				// Skip undefined overrides (e.g. a unit without photos yet).
+				...Object.fromEntries(Object.entries(og ?? {}).filter(([, v]) => v !== undefined)),
+			};
+const ogSrc = image ?? (ogCard ? ogImagePath(path) : ogImagePath("/"));
+const ogImage = ogSrc.startsWith("http") ? ogSrc : `${origin}${ogSrc}`;
+const ogMarker = ogCard && {
+	out: ogSrc,
+	layout: ogCard.layout,
+	eyebrow: ogCard.eyebrow,
+	title: ogCard.title,
+	subtitle: ogCard.subtitle,
+	photo: ogCard.photo.key,
+	position: ogCard.photo.position,
+};
 
 const pageCtx = createPublicPageContext({
 	Astro,
@@ -128,6 +157,18 @@ const umamiWebsiteId = "ea31f9e7-0a76-4c2f-a76d-1d1521b9bc34";
 		<Font cssVariable="--font-body" preload />
 		<Font cssVariable="--font-heading" preload />
 		<EmDashHead page={pageCtx} />
+		{
+			!image && (
+				<>
+					<meta property="og:image:type" content="image/jpeg" />
+					<meta property="og:image:width" content={String(OG_WIDTH)} />
+					<meta property="og:image:height" content={String(OG_HEIGHT)} />
+					<meta property="og:image:alt" content={ogCard?.title ?? siteTitle} />
+				</>
+			)
+		}
+		{/* Build-only: read and removed by src/integrations/og-images. */}
+		{ogMarker && <meta name={OG_MARKER} content={JSON.stringify(ogMarker)} />}
 		{
 			jsonLd && (
 				<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

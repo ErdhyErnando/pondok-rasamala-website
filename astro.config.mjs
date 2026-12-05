@@ -6,6 +6,7 @@ import icon from "astro-iconset";
 import { defineConfig, fontProviders } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import emdash from "emdash/astro";
+import ogImages from "./src/integrations/og-images/index.mjs";
 
 export default defineConfig({
 	site: "https://pondokrasamala.com",
@@ -44,6 +45,8 @@ export default defineConfig({
 				},
 			},
 		},
+		// Per-page share cards (og:image), rendered after the build.
+		ogImages(),
 		sitemap({
 			i18n: { defaultLocale: "id", locales: { id: "id-ID", en: "en-US" } },
 		}),

@@ -45,6 +45,7 @@ const pubDate = new Date(post.pubDate + "T00:00:00").toLocaleDateString(
 	description={post.excerpt[locale]}
 	locale={locale}
 	jsonLd={jsonLd}
+	og={{ eyebrow: post.category[locale], title: post.title[locale] }}
 >
 	<div class="container post">
 		<div class="post-col">
