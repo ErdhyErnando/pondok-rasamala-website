@@ -19,11 +19,11 @@ const csp = [
 	// changes nothing today; it is the one keyword that still allows the
 	// speculationrules block once 'unsafe-inline' is replaced by hashes (checked:
 	// without both, Chromium reports that block as an extra violation).
-	"script-src 'self' 'unsafe-inline' 'inline-speculation-rules' https://static.cloudflareinsights.com",
+	"script-src 'self' 'unsafe-inline' 'inline-speculation-rules' https://static.cloudflareinsights.com https://umami.erdhyernando.xyz",
 	"style-src 'self' 'unsafe-inline'",
 	"img-src 'self' data: https:",
 	"font-src 'self'",
-	"connect-src 'self' https://cloudflareinsights.com",
+	"connect-src 'self' https://cloudflareinsights.com https://umami.erdhyernando.xyz",
 	// MapFacade loads https://www.google.com/maps?...&output=embed on demand.
 	"frame-src https://www.google.com https://maps.google.com",
 	"frame-ancestors 'self'",

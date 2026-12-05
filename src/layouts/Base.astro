@@ -77,6 +77,11 @@ const speculationRules = {
 };
 
 const beaconToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+// Umami (self-hosted). Production builds only, so local `astro dev` views do
+// not count as visits. The CSP in src/lib/security-headers.ts and
+// public/_headers allows this host.
+const umamiScript = "https://umami.erdhyernando.xyz/script.js";
+const umamiWebsiteId = "ea31f9e7-0a76-4c2f-a76d-1d1521b9bc34";
 ---
 
 <!doctype html>
@@ -129,6 +134,7 @@ const beaconToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 			)
 		}
 		<slot name="jsonld" />
+		{import.meta.env.PROD && <script defer src={umamiScript} data-website-id={umamiWebsiteId} />}
 		<script is:inline type="speculationrules" set:html={JSON.stringify(speculationRules)} />
 		{
 			beaconToken && (
