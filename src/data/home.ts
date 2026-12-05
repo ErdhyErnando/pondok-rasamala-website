@@ -244,10 +244,6 @@ export const ctaSection = {
 		"Ceritakan tanggal dan jumlah rombongan, kami bantu pilihkan villa atau tenda yang pas.",
 		"Tell us your dates and group size, we'll help you pick the right villa or tent.",
 	),
-	note: T(
-		"Harga & ketersediaan konfirmasi via WhatsApp",
-		"Prices & availability confirmed via WhatsApp",
-	),
 } as const;
 
 export const homeMeta = {

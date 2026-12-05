@@ -29,6 +29,7 @@ const stayLinks = [
 	{ href: L("/glamping/"), label: t.nav.allGlamping },
 	{ href: L("/campsite/"), label: t.nav.campsite },
 	{ href: L("/package/"), label: t.nav.allPackages },
+	{ href: SITE.availability, label: t.nav.availability, external: true },
 ];
 const contactLinks = [
 	{ href: waGeneral(), label: `WhatsApp: +${SITE.whatsapp}`, external: true },
@@ -76,7 +77,17 @@ const socials = [
 			<nav aria-label={t.footer.stay}>
 				<h3>{t.footer.stay}</h3>
 				<ul>
-					{stayLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+					{stayLinks.map((l) => (
+						<li>
+							<a
+								href={l.href}
+								target={l.external ? "_blank" : undefined}
+								rel={l.external ? "noopener" : undefined}
+							>
+								{l.label}
+							</a>
+						</li>
+					))}
 				</ul>
 			</nav>
 
@@ -133,6 +144,7 @@ const socials = [
 		<div class="footer-bottom">
 			<p>&copy; {new Date().getFullYear()} Pondok Rasamala. {t.footer.rights}</p>
 			<div class="bottom-right">
+				<a href={L("/privacy/")} class="to-top">{t.footer.privacy}</a>
 				<LanguageToggle locale={locale} path={currentPath} variant="inline" class="footer-lang" />
 				<a href="#main-content" class="to-top">{t.footer.backToTop} ↑</a>
 			</div>

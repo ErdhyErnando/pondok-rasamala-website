@@ -25,7 +25,8 @@
 		"bookCta": "Book now",
 		"blog": "Blog",
 		"contact": "Contact",
-		"mainMenu": "Main menu"
+		"mainMenu": "Main menu",
+		"availability": "Availability"
 	},
 	"navDesc": {
 		"villa": "Bamboo and timber houses for families and groups, from single rooms to whole villas.",
@@ -58,6 +59,7 @@
 		"follow": "Follow Us",
 		"rights": "All rights reserved.",
 		"language": "Language",
-		"backToTop": "Back to top"
+		"backToTop": "Back to top",
+		"privacy": "Privacy Policy"
 	}
 }
